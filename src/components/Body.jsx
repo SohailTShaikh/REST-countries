@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { FaSearch } from "react-icons/fa";
-import { data } from "../../countries.js";
 
 export default function Body({ darkMode }) {
     const navigate = useNavigate();
