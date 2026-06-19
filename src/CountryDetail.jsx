@@ -8,15 +8,18 @@ export default function CountryDetail({ darkMode }) {
     if (!country) return <p className="p-10">No country data found.</p>;
 
     const nativeName = country.names?.native
-        ? Object.values(country.names.native)[0]?.common
+        ? Object.values(country.names.native)
+            .map(n => n.common)
+            .join(", ")
         : "N/A";
 
     const languages = country.languages?.map(l => l.name).join(", ") || "N/A";
 
     const currencies = country.currencies?.map(c => c.name).join(", ") || "N/A";
 
-    const tld = country.tlds?.[0] || "N/A";
+    const tlds = country.tlds?.join(", ") || "N/A";
 
+    const capitals = country.capitals?.map(c => c.name).join(", ") || "N/A";
 
     return (
         <div className="px-6 py-8 md:px-16 md:py-10">
@@ -43,10 +46,10 @@ export default function CountryDetail({ darkMode }) {
                             <p><span className="font-semibold">Population: </span>{country.population?.toLocaleString()}</p>
                             <p><span className="font-semibold">Region: </span>{country.region}</p>
                             <p><span className="font-semibold">Sub Region: </span>{country.subregion || "N/A"}</p>
-                            <p><span className="font-semibold">Capital: </span>{country.capitals?.[0]?.name}</p>
+                            <p><span className="font-semibold">Capital: </span>{capitals}</p>
                         </div>
                         <div className="flex flex-col gap-2 text-sm">
-                            <p><span className="font-semibold">Top Level Domain: </span>{tld}</p>
+                            <p><span className="font-semibold">Top Level Domain: </span>{tlds}</p>
                             <p><span className="font-semibold">Currencies: </span>{currencies}</p>
                             <p><span className="font-semibold">Languages: </span>{languages}</p>
                         </div>

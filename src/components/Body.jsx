@@ -95,7 +95,6 @@ export default function Body({ darkMode }) {
             ) : (<div className="grid grid-cols-1 pr-5 pl-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 lg:pr-0 lg:pl-0 md:gap-16">
                 {filteredCountries.map((country, i) => {
                     if (!country.flag.url_svg) return null;
-                        console.log(country.capitals)
 
                     return (
                         <div
@@ -120,7 +119,7 @@ export default function Body({ darkMode }) {
                                 </p>
                                 <p className="text-sm">
                                     <span className="font-semibold">Capital: </span>
-                                    {country.capitals?.[0]?.name}
+                                    {country.capitals?.map(c => c.name).join(", ") || "N/A"}
                                 </p>
                             </div>
                         </div>
