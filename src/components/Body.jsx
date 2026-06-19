@@ -26,12 +26,7 @@ export default function Body({ darkMode }) {
             try {
                 while (true) {
                     const res = await fetch(
-                        `/api/v5?response_fields=names.common,names.native,flag.url_svg,population,region,subregion,currencies,borders,languages,capitals&limit=${limit}&offset=${offset}`,
-                        {
-                            headers: {
-                                'Authorization': 'Bearer rc_live_b1dc7a22a712463784f3d76ceaebb21c'
-                            }
-                        }
+                        `${import.meta.env.VITE_API_BASE_URL}?response_fields=names.common,names.native,flag.url_svg,population,region,subregion,currencies,borders,languages,capitals&limit=${limit}&offset=${offset}`
                     );
                     const json = await res.json();
                     const batch = json.data.objects;
@@ -100,6 +95,7 @@ export default function Body({ darkMode }) {
             ) : (<div className="grid grid-cols-1 pr-5 pl-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 lg:pr-0 lg:pl-0 md:gap-16">
                 {filteredCountries.map((country, i) => {
                     if (!country.flag.url_svg) return null;
+                        console.log(country.capitals)
 
                     return (
                         <div

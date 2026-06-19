@@ -17,6 +17,7 @@ export default function CountryDetail({ darkMode }) {
 
     const tld = country.tlds?.[0] || "N/A";
 
+
     return (
         <div className="px-6 py-8 md:px-16 md:py-10">
             <button
