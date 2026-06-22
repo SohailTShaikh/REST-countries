@@ -7,19 +7,21 @@ export default function CountryDetail({ darkMode }) {
 
     if (!country) return <p className="p-10">No country data found.</p>;
 
-    const nativeName = country.names?.native
-        ? Object.values(country.names.native)
-            .map(n => n.common)
-            .join(", ")
-        : "N/A";
+    let nativeName = "N/A";
 
-    const languages = country.languages?.map(l => l.name).join(", ") || "N/A";
+    if (country.names && country.names.native) {
+        nativeName = Object.values(country.names.native)
+            .map((n) => n.common)
+            .join(", ");
+    }
 
-    const currencies = country.currencies?.map(c => c.name).join(", ") || "N/A";
+    const languages = country.languages?.map(lang => lang.name).join(", ") || "N/A";
+
+    const currencies = country.currencies?.map(curr => curr.name).join(", ") || "N/A";
 
     const tlds = country.tlds?.join(", ") || "N/A";
 
-    const capitals = country.capitals?.map(c => c.name).join(", ") || "N/A";
+    const capitals = country.capitals?.map(cap => cap.name).join(", ") || "N/A";
 
     return (
         <div className="px-6 py-8 md:px-16 md:py-10">

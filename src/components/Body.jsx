@@ -57,6 +57,21 @@ export default function Body({ darkMode }) {
         return matchesSearch && matchesRegion;
     });
 
+    if (loading) {
+        return (
+            <div className="px-6 py-8 md:px-16 md:py-10">
+                <div className="flex justify-center items-center py-20">
+                    <p
+                        className={`text-lg font-semibold ${darkMode ? "text-white" : "text-[#111517]"
+                            }`}
+                    >
+                        Loading countries...
+                    </p>
+                </div>
+            </div>
+        );
+    }
+
     return (
         <div className="px-6 py-8 md:px-16 md:py-10">
             <div className="flex flex-col gap-4 md:flex-row md:justify-between md:items-center mb-10">
@@ -85,13 +100,7 @@ export default function Body({ darkMode }) {
                 </select>
             </div>
 
-            {loading ? (
-                <div className="flex justify-center items-center py-20">
-                    <p className={`text-lg font-semibold ${darkMode ? "text-white" : "text-[#111517]"}`}>
-                        Loading countries...
-                    </p>
-                </div>
-            ) : (<div className="grid grid-cols-1 pr-5 pl-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 lg:pr-0 lg:pl-0 md:gap-16">
+            <div className="grid grid-cols-1 pr-5 pl-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 lg:pr-0 lg:pl-0 md:gap-16">
                 {filteredCountries.map((country, i) => {
                     if (!country.flag.url_svg) return null;
 
@@ -124,7 +133,7 @@ export default function Body({ darkMode }) {
                         </div>
                     );
                 })}
-            </div>)}
+            </div>
         </div>
     );
 }
